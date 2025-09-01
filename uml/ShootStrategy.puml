@@ -1,0 +1,48 @@
+@startuml
+
+
+abstract class AbstractAircraft
+{
+	# maxHp:int
+    # hp:int
+    # shootNum:int
+    # power:int
+    # direction:int
+    # shootStrategy:ShootStrategy
+
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + decreaseHp(int decrease):void
+    + getHp():int
+    + setShootStrategy(ShootStrategy someShootStrategy):void
+    + doShoot(AbstractAircraft abstractaircraft):List<BaseBullet>
+ }
+
+
+interface ShootStrategy{
+    + {abstract} shoot:List<BaseBullet>
+}
+
+class Direct{
+    +shoot:List<BaseBullet>
+}
+
+class Scatter{
+    +shoot:List<BaseBullet>
+}
+
+class No{
+    + shoot:List<BaseBullet>
+}
+
+class Ring{
+    + shoot:List<BaseBullet>
+}
+
+AbstractAircraft o--> ShootStrategy
+
+ShootStrategy <|.. Direct
+ShootStrategy <|.. Scatter
+ShootStrategy <|.. No
+ShootStrategy <|.. Ring
+
+@enduml

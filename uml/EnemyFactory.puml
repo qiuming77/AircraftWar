@@ -1,0 +1,97 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface EnemyFactory{
+    + creatEnemy(int locationX, int locationY,int speedX,int speedY,int hp)
+}
+
+class EliteEnemyFactory{
+    + creatEnemy(int locationX, int locationY,int speedX,int speedY,int hp)
+}
+
+class MobEnemyFactory{
+    + creatEnemy(int locationX, int locationY,int speedX,int speedY,int hp)
+}
+
+class BossEnemyFactory{
+    + creatEnemy(int locationX, int locationY,int speedX,int speedY,int hp)
+}
+
+class SuperEliteEnemyFactory{
+     + creatEnemy(int locationX, int locationY,int speedX,int speedY,int hp)
+}
+
+class MobEnemy {
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + isBoomed():void
+    + getWasBoomed: boolean
+}
+
+class BossEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
+    - movingRight:boolean
+    - horizontalMoveSpeed: int
+    + BossEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    +isBoomed():void
+    +getWasBoomed: boolean
+}
+
+class SuperEliteEnemy{
+   - shootNum:int
+   - power:int
+   - direction:int
+   - movingRight:boolean
+   - horizontalMoveSpeed: int
+   + SuperEliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+   + forward():void
+   + shoot():List<BaseBullet>
+   + isBoomed():void
+   + getWasBoomed: boolean
+}
+
+
+class EliteEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
+    - movingRight:boolean
+    - horizontalMoveSpeed: int
+    + EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + drop():List<AbstractProps>
+    + isBoomed():void
+    + getWasBoomed: boolean
+}
+
+abstract class AbstractEnemyAircraft {
+    +AbstractEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    +forward():void
+    + isBoomed():void
+    + getWasBoomed: boolean
+}
+
+EnemyFactory <|..MobEnemyFactory
+EnemyFactory <|..EliteEnemyFactory
+EnemyFactory <|..BossEnemyFactory
+EnemyFactory <|..SuperEliteEnemyFactory
+
+AbstractEnemyAircraft <|--MobEnemy
+AbstractEnemyAircraft <|--EliteEnemy
+AbstractEnemyAircraft <|--SuperEliteEnemy
+AbstractEnemyAircraft <|--BossEnemy
+
+MobEnemyFactory ..> MobEnemy
+EliteEnemyFactory ..> EliteEnemy
+BossEnemyFactory ..> BossEnemy
+SuperEliteEnemyFactory..>SuperEliteEnemy
+
+
+
+
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+class Cloud{
+    - {static}instance : Cloud
+    - direction : int
+    - Cloud()
+    + {static}getInstance() : Cloud
+    + forward()
+
+}
+Cloud <|-- Cloud
+@enduml
+

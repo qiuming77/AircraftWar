@@ -1,0 +1,70 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface PropFactory{
+    + {abstract} createProp(int locationX, int locationY):AbstractProps
+}
+
+class PropBloodFactory{
+    + createProp(int locationX, int locationY):PropBlood
+}
+
+class PropBombFactory{
+    + createProp(int locationX, int locationY):PropBomb
+}
+
+class PropBulletFactory{
+    + createProp(int locationX, int locationY):PropBullet
+}
+
+class PropBulletPlusFactory{
+    + createProp(int locationX, int locationY):PropBulletPlus
+}
+
+PropFactory<|..PropBloodFactory
+PropFactory<|..PropBombFactory
+PropFactory<|..PropBulletFactory
+PropFactory <|..PropBulletPlusFactory
+
+abstract class AbstractProps
+{
+    + AbstractProps(int locationX, int locationY, double speedX, double speedY)
+    + forward():void
+    + {abstract}  effect(AbstractAircraft a):void
+}
+
+class PropBlood
+{
+    + PropBlood(int locationX, int locationY, int speedX, int speedY)
+    + effect(AbstractAircraft a):void
+}
+
+class PropBomb
+{
+    + PropBomb(int locationX, int locationY, int speedX, int speedY)
+    + effect(AbstractAircraft a):void
+}
+
+class PropBullet
+{
+    + PropBullet(int locationX, int locationY, int speedX, int speedY)
+    + effect(AbstractAircraft a):void
+}
+
+class PropBulletPlus
+{
+    + PropBulletPlus(int locationX, int locationY, int speedX, int speedY)
+    + effect(AbstractAircraft a):void
+}
+
+AbstractProps <|-- PropBlood
+AbstractProps <|-- PropBomb
+AbstractProps <|-- PropBullet
+AbstractProps <|-- PropBulletPlus
+
+PropBloodFactory..>PropBlood
+PropBombFactory..>PropBomb
+PropBulletFactory..>PropBullet
+PropBulletPlusFactory..>PropBulletPlus
+
+@enduml

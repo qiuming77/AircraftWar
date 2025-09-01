@@ -1,0 +1,45 @@
+@startuml
+class Player{
+    - name:String
+    - rank:int
+    - score:int
+    - time:Date
+
+    + Player()
+    + getName():String
+    + getRank():int
+    + getScore():int
+    + getTime():String
+
+    + setName():void
+    + setRank():void
+    + setScore():void
+    + setTime():void
+}
+
+interface PlayerDao{
+    + getAllPlayers():List
+    + updatePlayer():void
+    + addPlayer():void
+    + writeData():void
+    + readData():void
+}
+
+class PlayerDaoImplFile{
+    - players:ArrayList
+
+    + PlayerDaoImplFile()
+    + getAllPlayers():ArrayList
+    + updateStudent():void
+    + addStudent():void
+    + writeData():void
+    + readData():void
+}
+
+PlayerDao <|.. PlayerDaoImplFile
+
+PlayerDaoImplFile --> Player
+
+
+
+@enduml

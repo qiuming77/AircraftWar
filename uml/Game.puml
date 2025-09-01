@@ -1,0 +1,73 @@
+@startuml
+ abstract class Game{
+
+    - backGroundTop: int
+    - executorService: ScheduledExecutorService
+    - timeInterval: int
+    - heroAircraft: HeroAircraft
+    - cloud: Cloud
+    - enemyAircrafts: List<AbstractEnemyAircraft>
+    - heroBullets: List<BaseBullet>
+    - enemyBullets: List<BaseBullet>
+    - props: List<AbstractProps>
+    # mobEnemyFactory: MobEnemyFactory
+    # eliteEnemyFactory: EliteEnemyFactory
+    # superEliteEnemyFactory: SuperEliteEnemyFactory
+    # bossEnemyFactory: BossEnemyFactory
+    # propBombFactory: PropBombFactory
+    # propBloodFactory: PropBloodFactory
+    # propBulletFactory: PropBulletFactory
+    # propBulletPlusFactory: PropBulletPlusFactory
+    # enemyMaxNumber: int
+    - score: int
+    - time: int
+    # bloodRate: double
+    # bulletPowerRate: double
+    # bossComingScore: int
+    # eliteRate: double
+    - bossTime: int
+    - bossHp: int
+    - cycleDuration: int
+    - cycleTime: int
+    - musicControl: musicControl
+    - gameOverFlag: boolean
+    - gameMode: int
+
+    + Game(musicUsed: boolean, gameMode: int)
+    + action(): void
+    - propsMoveAction(): void
+    - gameOver(): void
+    # changeModeRate(): void
+    - rateFresh(): void
+    - timeCountAndNewCycleJudge(): boolean
+    - shootAction(): void
+    - bulletsMoveAction(): void
+    - aircraftsMoveAction(): void
+    - cloudMoveAction(): void
+    - crashCheckAction(): void
+    - scoresCaculante(): void
+    - postProcessAction(): void
+    + paint(g: Graphics): void
+    - paintImageWithPositionRevised(g: Graphics, objects: List<? extends AbstractFlyingObject>): void
+    - paintScoreAndLife(g: Graphics): void
+}
+
+class EasyGame{
+    + EasyGame(boolean musicUsed, int gameMode)
+    # changeModeRate():void
+    }
+
+class NormalGame{
+    + NormalGame(boolean musicUsed, int gameMode)
+    # changeModeRate():void
+    }
+
+class HardGame{
+    + HardGame(boolean musicUsed, int gameMode)
+    # changeModeRate():void
+    }
+Game <|-- HardGame
+Game <|-- EasyGame
+Game <|-- NormalGame
+
+@enduml

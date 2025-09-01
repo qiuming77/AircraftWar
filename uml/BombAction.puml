@@ -1,0 +1,85 @@
+@startuml
+interface Subscriber{
+    + {abstract} isBombed():void
+}
+class PropBomb
+{
+    + PropBomb(int locationX, int locationY, int speedX, int speedY)
+}
+
+class EnemyBullet {
+    + EnemyBullet(int locationX, int locationY,
+     int speedX, int speedY, int power)
+    +isBombed():void
+}
+
+abstract class AbstractEnemyAircraft {
+    - wasBombed :boolean
+    +AbstractEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    +isBombed():void
+    +getWasBombed():boolean
+}
+
+abstract class AbstractEnemyAircraft {
+    - wasBombed :boolean
+    +AbstractEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    +isBombed():void
+    +getWasBombed():boolean
+}
+
+class MobEnemy {
+
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+}
+
+
+class EliteEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
+    +EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+
+}
+
+class SuperEliteEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
+    - movingRight:boolean
+    - horizontalMoveSpeed: int
+    + SuperEliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+}
+
+class BossEnemy
+{
+    - shootNum:int
+    - power:int
+    - direction:int
+    - movingRight:boolean
+    - horizontalMoveSpeed: int
+    + BossEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+}
+
+Subscriber <|...AbstractEnemyAircraft
+Subscriber <|...EnemyBullet
+
+AbstractEnemyAircraft <|-- EliteEnemy
+AbstractEnemyAircraft <|-- SuperEliteEnemy
+AbstractEnemyAircraft <|-- MobEnemy
+AbstractEnemyAircraft <|-- BossEnemy
+
+PropBomb o-->Subscriber
+
+@enduml

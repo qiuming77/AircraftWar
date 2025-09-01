@@ -1,7 +1,9 @@
 package edu.hitsz.aircraft;
 
-import edu.hitsz.bullet.Bullet;
-import edu.hitsz.basic.FlyingObject;
+import edu.hitsz.aircraft.shootStrategy.ShootStrategy;
+import edu.hitsz.bullet.BaseBullet;
+import edu.hitsz.basic.AbstractFlyingObject;
+import edu.hitsz.props.Subscriber;
 
 import java.util.List;
 
@@ -11,12 +13,26 @@ import java.util.List;
  *
  * @author hitsz
  */
-public abstract class AbstractAircraft extends FlyingObject {
+public abstract class AbstractAircraft extends AbstractFlyingObject implements Subscriber {
+    /**
+     * 生命值
+     */
+    protected int maxHp;
     protected int hp;
+    protected int shootNum = 1;
+
+    /**
+     * 子弹伤害
+     */
+    protected int power = 10;
+    protected ShootStrategy shootStrategy;
+
+    protected int direction;
 
     public AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp) {
         super(locationX, locationY, speedX, speedY);
         this.hp = hp;
+        this.maxHp = hp;
     }
 
     public void decreaseHp(int decrease){
@@ -38,8 +54,60 @@ public abstract class AbstractAircraft extends FlyingObject {
      *  可射击对象需实现，返回子弹
      *  非可射击对象空实现，返回null
      */
-    public abstract List<Bullet> shoot();
+    public void setShootNum(int shootNum){
+        this.shootNum=shootNum;
+    }
 
+    public  void setDirection(int direction){
+        this.direction=direction;
+    }
+    public int getDirection(){
+        return direction;
+    }
+
+    public int getShootNum(){
+        return  shootNum;
+    }
+
+    public int getPower(){
+        return power;
+    }
+
+    public void setPower(int power){
+        this.power=power;
+    }
+
+
+    public void setHp(int hp){
+        this.hp=hp;
+    }
+
+
+    /**
+     * 飞机射击方法，可射击对象必须实现
+     * @return
+     *  可射击对象需实现，返回子弹
+     *  非可射击对象空实现，返回null
+     */
+//    public abstract List<BaseBullet> shoot();
+
+    public void setShootStrategy(ShootStrategy shootStrategy){
+        this.shootStrategy=shootStrategy;
+    }
+
+    public ShootStrategy getShootStrategy() {
+        return shootStrategy;
+    }
+
+    public List<BaseBullet> doShoot(AbstractAircraft abstractAircraft){
+        return shootStrategy.shoot(abstractAircraft);
+    }
+
+
+    @Override
+    public void isBombed() {
+
+    }
 }
 
 

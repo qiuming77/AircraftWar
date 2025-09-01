@@ -1,0 +1,21 @@
+@startuml
+class HeroAircraft {
+    - {static}instance : HeroAircraft
+    - maxHp : int
+    - hp : int
+    - shootNum : int
+    - power : int
+    - direction : int
+    - HeroAircraft()
+    + {static}getInstance() : HeroAircraft
+    + shoot() : List<BaseBullet>
+    + forward()
+    + increaseHp(int)
+    + decreaseHp(int)
+}
+
+
+HeroAircraft <|-- HeroAircraft
+
+@enduml
+

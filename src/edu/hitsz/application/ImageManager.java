@@ -1,10 +1,13 @@
 package edu.hitsz.application;
 
 
-import edu.hitsz.aircraft.HeroAircraft;
-import edu.hitsz.aircraft.MobEnemy;
+import edu.hitsz.aircraft.*;
 import edu.hitsz.bullet.EnemyBullet;
 import edu.hitsz.bullet.HeroBullet;
+import edu.hitsz.props.PropBlood;
+import edu.hitsz.props.PropBullet;
+import edu.hitsz.props.PropBomb;
+import edu.hitsz.props.PropBulletPlus;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -32,21 +35,49 @@ public class ImageManager {
     public static BufferedImage HERO_BULLET_IMAGE;
     public static BufferedImage ENEMY_BULLET_IMAGE;
     public static BufferedImage MOB_ENEMY_IMAGE;
+    public static BufferedImage ELITE_IMAGE;
+    public static BufferedImage SUPERELITE_IMAGE;
+    public static BufferedImage BOSS_ENEMY_IMAGE;
+    public static BufferedImage CLOUD_IMAGE;
+
+    public static BufferedImage PROP_BLOOD;
+
+    public static BufferedImage PROP_BOMB;
+
+    public static BufferedImage PROP_BULLET;
+    public static BufferedImage PROP_BULLETPLUS;
+
 
     static {
         try {
-
-            BACKGROUND_IMAGE = ImageIO.read(new FileInputStream("src/images/bg.jpg"));
-
             HERO_IMAGE = ImageIO.read(new FileInputStream("src/images/hero.png"));
             MOB_ENEMY_IMAGE = ImageIO.read(new FileInputStream("src/images/mob.png"));
             HERO_BULLET_IMAGE = ImageIO.read(new FileInputStream("src/images/bullet_hero.png"));
             ENEMY_BULLET_IMAGE = ImageIO.read(new FileInputStream("src/images/bullet_enemy.png"));
+            ELITE_IMAGE = ImageIO.read(new FileInputStream("src/images/elite.png"));
+            SUPERELITE_IMAGE = ImageIO.read(new FileInputStream("src/images/superElite.png"));
+            BOSS_ENEMY_IMAGE = ImageIO.read(new FileInputStream("src/images/boss.png"));
+            PROP_BLOOD = ImageIO.read(new FileInputStream("src/images/prop_blood.png"));
+            PROP_BOMB = ImageIO.read(new FileInputStream("src/images/prop_bomb.png"));
+            PROP_BULLET = ImageIO.read(new FileInputStream("src/images/prop_bullet.png"));
+            PROP_BULLETPLUS = ImageIO.read(new FileInputStream("src/images/prop_bulletPlus.png"));
+            CLOUD_IMAGE = ImageIO.read(new FileInputStream("src/images/cloud.png"));
 
             CLASSNAME_IMAGE_MAP.put(HeroAircraft.class.getName(), HERO_IMAGE);
             CLASSNAME_IMAGE_MAP.put(MobEnemy.class.getName(), MOB_ENEMY_IMAGE);
             CLASSNAME_IMAGE_MAP.put(HeroBullet.class.getName(), HERO_BULLET_IMAGE);
             CLASSNAME_IMAGE_MAP.put(EnemyBullet.class.getName(), ENEMY_BULLET_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(SuperEliteEnemy.class.getName(), SUPERELITE_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(BossEnemy.class.getName(),BOSS_ENEMY_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(Cloud.class.getName(), CLOUD_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(EliteEnemy.class.getName(), ELITE_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(PropBlood.class.getName(), PROP_BLOOD);
+            CLASSNAME_IMAGE_MAP.put(PropBomb.class.getName(), PROP_BOMB);
+            CLASSNAME_IMAGE_MAP.put(PropBullet.class.getName(), PROP_BULLET);
+            CLASSNAME_IMAGE_MAP.put(PropBulletPlus.class.getName(), PROP_BULLETPLUS);
+
+
+
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -65,4 +96,32 @@ public class ImageManager {
         return get(obj.getClass().getName());
     }
 
+    public static void setBackgroundImage1(){
+        try {
+            BACKGROUND_IMAGE = ImageIO.read(new FileInputStream("src/images/bg.jpg"));
+        }catch (IOException e) {
+            e.printStackTrace();
+            System.exit(-1);
+        }
+
+    }
+    public static void setBackgroundImage2(){
+        try {
+            BACKGROUND_IMAGE = ImageIO.read(new FileInputStream("src/images/bg4.jpg"));
+        }catch (IOException e) {
+            e.printStackTrace();
+            System.exit(-1);
+        }
+
+    }
+
+    public static void setBackgroundImage3(){
+        try {
+            BACKGROUND_IMAGE = ImageIO.read(new FileInputStream("src/images/bg5.jpg"));
+        }catch (IOException e) {
+            e.printStackTrace();
+            System.exit(-1);
+        }
+
+    }
 }

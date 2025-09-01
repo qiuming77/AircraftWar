@@ -1,0 +1,190 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class AbstractFlyingObject
+{
+    # locationX:int
+    # locationY:int
+    # speedX:int
+    # speedY:int
+    # image:BufferedImage
+    # width:int
+    # height:int
+    # isValid:boolean
+
+    + AbstractFlyingObject(int locationX, int locationY, int speedX, int speedY)
+    + forward():void
+    + crash(AbstractFlyingObject flyingObject):boolean
+    + setLocation(double locationX, double locationY):void
+    + getLocationX():int
+    + getLocationY():int
+    + getSpeedY():int
+    + getImage():BufferedImage
+    + getWidth():int
+    + getHeight():int
+    + notValid():boolean
+    + vanish():void
+}
+abstract class AbstractAircraft
+{
+	# maxHp:int
+    # hp:int
+     # shootNum: int
+     # power: int
+     # shootStrategy: ShootStrategy
+     # direction: int
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + decreaseHp(int decrease):void
+    + getHp():int
+     + decreaseHp(decrease: int): void
+     + setShootNum(shootNum: int): void
+     + setDirection(direction: int): void
+     + getDirection(): int
+     + getShootNum(): int
+     + getPower(): int
+     + setPower(power: int): void
+     + setHp(hp: int): void
+     + setShootStrategy(shootStrategy:ShootStrategy): void
+     + getShootStrategy(): ShootStrategy
+     + doShoot(abstractAircraft: AbstractAircraft): List<BaseBullet>
+     + isBombed(): void
+ }
+
+class Cloud{
+    - {static}instance : Cloud
+    - direction : int
+    - Cloud()(int locationX, int locationY, int speedX, int speedY, int hp)
+    + {static}getInstance() : Cloud
+    + forward()
+
+}
+
+class HeroAircraft {
+    - shootNum:int
+    - power:int
+    - direction:int
+    - {static}instance:HeroAircraft
+    - HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + {static}getInstance():HeroAircraft
+}
+
+AbstractAircraft <|-- HeroAircraft
+AbstractAircraft <|-- Cloud
+
+abstract class AbstractEnemyAircraft {
+    - wasBombed :boolean
+    +AbstractEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    +isBombed():void
+    +getWasBombed():boolean
+}
+
+class MobEnemy {
+
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+}
+
+
+class EliteEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
+    +EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+
+}
+
+class SuperEliteEnemy{
+    - shootNum:int
+    - power:int
+    - direction:int
+    - movingRight:boolean
+    - horizontalMoveSpeed: int
+    + SuperEliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+}
+
+class BossEnemy
+{
+    - shootNum:int
+    - power:int
+    - direction:int
+    - movingRight:boolean
+    - horizontalMoveSpeed: int
+    + BossEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + isBombed(): void
+}
+abstract class BaseBullet
+{
+    - power:int
+    + BaseBullet(int locationX, int locationY, int speedX, int speedY, int power)
+    + forward():void
+	+ getPower():int
+}
+
+
+class HeroBullet {
+    + HeroBullet(int locationX, int locationY,
+     int speedX, int speedY, int power)
+}
+
+class EnemyBullet {
+    + EnemyBullet(int locationX, int locationY,
+     int speedX, int speedY, int power)
+    + isBombed():void
+}
+
+
+
+abstract class AbstractProps{
+    +AbstractProps(int locationX, int locationY, int speedX, int speedY)
+    + forward():void
+}
+
+class PropBlood{
+    +PropBlood(int locationX, int locationY, int speedX, int speedY)
+}
+
+class PropBomb{
+    +PropBomb(int locationX, int locationY, int speedX, int speedY)
+}
+
+class PropBullet{
+    +PropBullet(int locationX, int locationY, int speedX, int speedY)
+}
+
+BaseBullet <|-- HeroBullet
+BaseBullet <|-- EnemyBullet
+
+AbstractFlyingObject <|-- AbstractAircraft
+AbstractFlyingObject <|-- BaseBullet
+AbstractFlyingObject <|-- AbstractProps
+
+AbstractProps <|-- PropBlood
+AbstractProps <|-- PropBomb
+AbstractProps <|-- PropBullet
+
+
+
+
+
+AbstractAircraft <|--AbstractEnemyAircraft
+AbstractEnemyAircraft<|--EliteEnemy
+AbstractEnemyAircraft<|--MobEnemy
+AbstractEnemyAircraft<|--SuperEliteEnemy
+AbstractEnemyAircraft<|--BossEnemy
+
+
+
+
+@enduml
